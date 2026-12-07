@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>Student Portal</h2>
+        <a href="index.html">Home</a>
+    </nav>
+
+    <main class="form-container">
+        <form id="loginForm" class="form-card">
+            <h1>Welcome Back</h1>
+            <p>Sign in to your student account.</p>
+
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" required>
+
+            <button class="btn full" type="submit">Login</button>
+
+            <p id="loginMessage" class="message"></p>
+            <p>Don't have an account?
+                <a href="register.html">Register here</a>
+            </p>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
