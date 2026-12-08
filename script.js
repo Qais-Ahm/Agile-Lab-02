@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Student dashboard
     if (window.location.pathname.endsWith("dashboard.html")) {
-        const currentStudent = JSON.parse(
+        let currentStudent = JSON.parse(
             localStorage.getItem("currentStudent") || "null"
         );
 
@@ -71,12 +71,88 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        document.getElementById("welcomeMessage").textContent =
-            `Welcome, ${currentStudent.name}!`;
+        const welcomeMessage = document.getElementById("welcomeMessage");
+        const profileName = document.getElementById("profileName");
+        const profileEmail = document.getElementById("profileEmail");
+        const profileId = document.getElementById("profileId");
 
-        document.getElementById("profileName").textContent = currentStudent.name;
-        document.getElementById("profileEmail").textContent = currentStudent.email;
-        document.getElementById("profileId").textContent = currentStudent.studentId;
+        const editProfileButton = document.getElementById("editProfileButton");
+        const editProfileSection = document.getElementById("editProfileSection");
+        const editProfileForm = document.getElementById("editProfileForm");
+        const editName = document.getElementById("editName");
+        const editStudentId = document.getElementById("editStudentId");
+        const cancelEditButton = document.getElementById("cancelEditButton");
+        const profileMessage = document.getElementById("profileMessage");
+
+        // Display student information
+        function displayProfile() {
+            welcomeMessage.textContent = `Welcome, ${currentStudent.name}!`;
+            profileName.textContent = currentStudent.name;
+            profileEmail.textContent = currentStudent.email;
+            profileId.textContent = currentStudent.studentId;
+        }
+
+        displayProfile();
+
+        // Open edit profile form
+        editProfileButton.addEventListener("click", () => {
+            editName.value = currentStudent.name;
+            editStudentId.value = currentStudent.studentId;
+
+            profileMessage.textContent = "";
+            editProfileSection.hidden = false;
+        });
+
+        // Save updated profile
+        editProfileForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const updatedName = editName.value.trim();
+            const updatedStudentId = editStudentId.value.trim();
+
+            if (!updatedName || !updatedStudentId) {
+                profileMessage.textContent = "Please fill in all fields.";
+                profileMessage.style.color = "red";
+                return;
+            }
+
+            const students = JSON.parse(localStorage.getItem("students") || "[]");
+
+            const studentIndex = students.findIndex(
+                student => student.email === currentStudent.email
+            );
+
+            if (studentIndex === -1) {
+                profileMessage.textContent = "Student account not found.";
+                profileMessage.style.color = "red";
+                return;
+            }
+
+            // Update student information
+            students[studentIndex].name = updatedName;
+            students[studentIndex].studentId = updatedStudentId;
+
+            currentStudent.name = updatedName;
+            currentStudent.studentId = updatedStudentId;
+
+            // Save updated information
+            localStorage.setItem("students", JSON.stringify(students));
+            localStorage.setItem("currentStudent", JSON.stringify(currentStudent));
+
+            // Refresh dashboard information
+            displayProfile();
+
+            profileMessage.textContent = "Profile updated successfully!";
+            profileMessage.style.color = "green";
+
+            editProfileSection.hidden = true;
+        });
+
+        // Cancel editing
+        cancelEditButton.addEventListener("click", () => {
+            editProfileSection.hidden = true;
+            profileMessage.textContent = "";
+        });
     }
 
     // Logout
@@ -88,4 +164,5 @@ document.addEventListener("DOMContentLoaded", () => {
             window.location.href = "login.html";
         });
     }
+
 });

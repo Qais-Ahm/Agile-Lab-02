@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <nav class="navbar">
         <h2>Student Portal</h2>
         <button id="logoutButton" class="btn">Logout</button>
@@ -19,13 +20,53 @@
 
         <section class="dashboard-card">
             <h2>Student Profile</h2>
+
             <p><strong>Name:</strong> <span id="profileName"></span></p>
             <p><strong>Email:</strong> <span id="profileEmail"></span></p>
             <p><strong>Student ID:</strong> <span id="profileId"></span></p>
             <p><strong>Status:</strong> Active</p>
+
+            <button id="editProfileButton" class="btn" type="button">
+                Edit Profile
+            </button>
         </section>
+
+        <section class="dashboard-card" id="editProfileSection" hidden>
+            <h2>Edit Student Profile</h2>
+
+            <form id="editProfileForm">
+
+                <label for="editName">Full Name</label>
+                <input
+                    type="text"
+                    id="editName"
+                    required
+                    placeholder="Enter your full name"
+                >
+
+                <label for="editStudentId">Student ID</label>
+                <input
+                    type="text"
+                    id="editStudentId"
+                    required
+                    placeholder="Enter your student ID"
+                >
+
+                <button type="submit" class="btn">
+                    Save Changes
+                </button>
+
+                <button type="button" id="cancelEditButton" class="btn">
+                    Cancel
+                </button>
+
+                <p id="profileMessage" role="status"></p>
+            </form>
+        </section>
+
     </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>
